@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+    <title>Girloogle!</title>
+    <style>html {
+    /* This forces the browser to treat 1 pixel like 1.2 pixels */
+    zoom: 120%; 
+    -moz-transform: scale(1.2);
+    -moz-transform-origin: 0 0;
+}
+/* 1. Reset the body to handle the header panel positioning */
+body {
+    margin: 0;
+    padding: 0;
+    position: relative; /* Crucial for layering */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #8B4367; /* Your original mauve background */
+    padding-left: 100px; /* Adjust based on the hearts column width */
+}
+
+/* 2. Style the main 'G i r l o o g l e' title so it stays on top */
+h1.girloogle-title {
+    position: relative; /* Keeps it layered correctly */
+    z-index: 10; /* Ensures text is layered ON TOP of the sparkles */
+    margin-top: 30px; /* Pushes text down onto the panel */
+    margin-bottom: 30px; /* Space before the rest of the content */
+    font-size: 3rem; /* Example size, adjust as needed */
+    color: white; /* Make sure text is light */
+    text-align: center;
+}
+
+/* 3. The new Fairy Pink Sparkle Header Panel */
+/* 1. This makes the fairy pink bar much narrower */
+body::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75px; /* Reduced from 120px to make it narrow */
+    background-color: #ffd1dc;
+    
+    /* Subtle sparkles */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffb3d9' d='M12 2l2.4 7.2h7.6l-6.15 4.8 2.4 7.2L12 16.4l-6.15 4.8 2.4-7.2L2 9.2h7.6L12 2z'/%3E%3C/svg%3E");
+    background-size: 12px 12px;
+    background-repeat: repeat;
+    
+    z-index: 5;
+    border-bottom: 2px solid #ffb3d9;
+    
+}h1.girloogle-title {
+    position: relative;
+    z-index: 10;
+    margin: 0;             /* Removes extra space that pushes it out */
+    height: 75px;          /* Matches the sparkle bar height */
+    line-height: 75px;     /* This perfectly centers the text vertically */
+    font-size: 1.4rem;     /* Slightly smaller to fit on one line */
+    color: white;
+    text-align: center;
+    letter-spacing: 4px;   /* The aesthetic spaced-out look */
+    white-space: nowrap;    /* Forces it to stay on one line */
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2); /* Makes the white pop against pink */
+}
+
+
+/* 2. This brings the title back to its old self */
+
+
+
+body::before {
+    content: "";
+    position: fixed; /* Keeps it stuck to the side even if you scroll */
+    top: 0;
+    left: 0;
+    width: 100px; /* Adjust this to make the column broader or thinner */
+    height: 100%;
+    background-color: #ffd1dc; /* Fairy Pink */
+    
+    /* This creates the repeating heart pattern without needing an image file! */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff8bb3' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21.35z'/%3E%3C/svg%3E");
+    background-size: 30px 30px; /* Adjusts the size of the hearts */
+    background-repeat: repeat;
+    
+    z-index: -1; /* Keeps the column behind your text and buttons */
+    border-right: 4px solid #ffb3d9; /* A slightly darker "line" for depth */
+    box-shadow: 5px 0 15px rgba(0,0,0,0.1); /* Soft shadow on the main page */
+}
+
+/* Optional: Pushes your content slightly to the right so it doesn't touch the column */
+body {
+    padding-left: 110px; 
+}
+
+body { text-align: center;
+    width: 100vw !important; /* Forces body to be exactly the width of the screen */
+    overflow-x: hidden;
+}
+
+        /* The "Nuclear" Reset */
+        * { box-sizing: border-box; }
+        
+        body {
+            background-color: #8B4367; /* That Girloogle Pink */
+            color: white;
+            font-family: "Times New Roman", Times, serif; /* Pure 90s */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        /* Forces the Logo to be Huge */
+        .logo {
+            font-size: 17px;
+            font-weight:bold;
+            margin: 20px 0;
+            letter-spacing: 5px;
+            display: block;
+            text-align: center;
+        }
+        input[type="text"] {
+    width: 85%;
+    max-width: 500px;
+    height: 50px;
+    font-size: 16px; /* 10px was too tiny! */
+margin: 15px auto;
+    padding: 10px 20px;
+    border: none; /* Removes the thin gray line */
+    border-radius: 25px; /* Makes it a smooth pill shape */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Adds a soft "glow" */
+    text-align: center;
+    display: block;
+    border-color: hotpink;
+}
+
+
+        /* Makes buttons touch-friendly */
+        .buttons input, button {
+    width: auto; /* FIXED: Changed from 10px so you can actually see it! */
+    min-width: 140px; 
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 10px auto;
+    text-align: center;
+    background: #ffffff;
+    color: #8B4367; /* Girly pink text */
+    border: 2px solid #ffffff; 
+    border-radius: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    display: block;
+    border-color: hotpink;
+}
+
+
+        /* This kills the old 1998 tables that make things tiny */
+        table, tr, td {
+            display: block !important;
+            width: 80% !important;
+            text-align: center !important;
+        }
+
+      
+
+        /* Fixes the search bar size */
+          .links a {
+            color: #ffb3d9;
+            text-decoration: underline;
+            display: block;
+            text-align: center;
+            margin: 10px 0;
+            font-size: 18px;
+           }
+           p{text-align: center;font-size: 10px;}
+        .footer-text {
+            font-size: 14px;
+            margin-top: 30px;
+            opacity: 0.8;
+            text-align: center;
+
+}
+
+/* This makes the button feel "clickable" */
+button:active {
+    transform: scale(0.95);   /* Shrinks slightly when you tap it */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+        }
+        
+    </style>
+</head>
+<body>
+
+     <h1 class="girloogle-title">G i r l o o g l e</h1>
+
+    <p>It's a girly way to take you to google;)</p>
+
+    <form action="https://www.google.com/search" method="GET">
+        <input type="text" name="q" placeholder="Search on Girloogle">
+        
+    </form>
+
+    <div class="links">
+        <p>Get Girloogle updates monthly!</p>
+        <input type="text" placeholder="your e-mail" style="width: 200px; height: 30px;"><p1>Press subscrible;)
+            <!--Tab to edit-->
+        </p1>
+        <button>Subscribe</button>
+        <br><br>
+        <a href="#">Archive</a>
+        <a href="#">About Girloogle</a>
+        <a href="#">Stanford Search</a>
+        <a href="#">Linux Search</a>
+    </div>
+
+    <div class="footer-text">
+        Copyright ©1998 Google Inc.
+    </div>
+
+</body>
+  </html>
+  
